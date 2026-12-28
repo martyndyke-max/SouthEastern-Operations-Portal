@@ -548,8 +548,6 @@ const rows =
 
         row.cells[4].innerHTML = "";
 
-        row.cells[5].innerHTML = "";
-
     });
 
 });
