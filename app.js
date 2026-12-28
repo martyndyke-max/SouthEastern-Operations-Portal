@@ -562,8 +562,6 @@ const rows =
         row.cells[0].innerHTML = "";
 
         row.cells[4].innerHTML = "";
-
-        row.cells[5].innerHTML = "";
         
     });
 
