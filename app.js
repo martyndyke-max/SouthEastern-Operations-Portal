@@ -81,6 +81,21 @@ if(rosterDoc.exists()){
     ).innerHTML =
     rosterDoc.data().tableData;
 
+    // Add Route Code column to older saved rosters
+document.querySelectorAll("#scheduleBody tr").forEach(row => {
+
+    if(row.cells.length === 6){
+
+        const routeCodeCell =
+        row.insertCell(2);
+
+        routeCodeCell.contentEditable = "true";
+        routeCodeCell.classList.add("routeCodeColumn");
+
+    }
+
+});
+
 if(rosterDoc.data().overlay){
 
     overlaySelector.value =
@@ -546,13 +561,35 @@ const rows =
 
         row.cells[0].innerHTML = "";
 
-        row.cells[3].innerHTML = "";
-
         row.cells[4].innerHTML = "";
 
+        row.cells[5].innerHTML = "";
+        
     });
 
 });
 
 saveStatus.textContent =
 "Status: Assignments Cleared";
+
+const toggleRouteCodes =
+document.getElementById("toggleRouteCodes");
+
+let routeCodesHidden = false;
+
+toggleRouteCodes.addEventListener("click", () => {
+
+    routeCodesHidden = !routeCodesHidden;
+
+    document.querySelector("table")
+        .classList.toggle(
+            "routeCodesHidden",
+            routeCodesHidden
+        );
+
+    toggleRouteCodes.textContent =
+        routeCodesHidden
+            ? "Show Route Codes"
+            : "Hide Route Codes";
+
+});
