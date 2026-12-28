@@ -546,6 +546,8 @@ const rows =
 
         row.cells[0].innerHTML = "";
 
+        row.cells[3].innerHTML = "";
+
         row.cells[4].innerHTML = "";
 
     });
